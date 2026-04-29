@@ -51,4 +51,4 @@ Discoverable layout: skills live under `./skills/*/SKILL.md`; see [vercel-labs/s
 
 ## License
 
-MIT
+MIT# transcribe-video-skills
