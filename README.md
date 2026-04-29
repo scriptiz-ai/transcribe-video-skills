@@ -41,9 +41,28 @@ npx skills add https://github.com/scriptiz-ai/transcribe-video-skills/tree/main/
 
 Discoverable layout: skills live under `./skills/*/SKILL.md`; see [vercel-labs/skills](https://github.com/vercel-labs/skills) CLI docs.
 
-## Claude Code plugin manifest
+## Claude Code (plugin + marketplace)
 
-`[.claude-plugin/plugin.json](.claude-plugin/plugin.json)` describes the marketplace-style package metadata (`transcribe-video`).
+This repo is a **single plugin** whose root contains [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) and [`skills/`](skills/).
+
+Optional **marketplace catalog** for teams: [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) (`scriptiz-ai` marketplace → `transcribe-video` plugin).
+
+Add the marketplace from a Git checkout URL, then install the plugin (namespaced skills, e.g. `/transcribe-video:extract-video-script`):
+
+```bash
+claude plugin marketplace add https://github.com/scriptiz-ai/transcribe-video-skills
+claude plugin install transcribe-video@scriptiz-ai
+```
+
+Or from **Claude Code** slash commands: `/plugin marketplace add …` then `/plugin install transcribe-video@scriptiz-ai`.
+
+Validate the manifest locally:
+
+```bash
+claude plugin validate /path/to/transcribe-video-skills
+```
+
+See [Create plugins](https://code.claude.com/docs/en/plugins) and [Plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces).
 
 ## develop
 
@@ -51,4 +70,4 @@ Discoverable layout: skills live under `./skills/*/SKILL.md`; see [vercel-labs/s
 
 ## License
 
-MIT# transcribe-video-skills
+MIT

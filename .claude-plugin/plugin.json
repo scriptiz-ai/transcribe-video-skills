@@ -1,11 +1,19 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "transcribe-video",
   "version": "0.1.0",
-  "description": "Shell-access transcript extraction from video URLs: yt-dlp, ffmpeg, caption/STT fallback (OpenAI Whisper, xAI), proxy guidance, canonical transcript JSON under .scriptiz; plus read-video-transcript for loading and parsing saved JSON.",
+  "description": "Shell-based video transcript extraction (yt-dlp, ffmpeg, Whisper/xAI STT) and reading saved transcript JSON under .scriptiz/transcripts. Agent skills: extract-video-script, read-video-transcript.",
+  "author": {
+    "name": "Scriptiz AI",
+    "url": "https://github.com/scriptiz-ai"
+  },
+  "homepage": "https://github.com/scriptiz-ai/transcribe-video-skills",
+  "repository": "https://github.com/scriptiz-ai/transcribe-video-skills",
+  "license": "MIT",
   "keywords": [
     "transcribe-video",
-    "read-video-transcript",
     "extract-video-script",
+    "read-video-transcript",
     "yt-dlp",
     "ffmpeg",
     "transcript",
@@ -16,8 +24,7 @@
     "youtube",
     "video",
     "scriptiz",
-    "json",
-    "read transcript",
-    "scriptiz transcripts"
-  ]
+    "json"
+  ],
+  "skills": "./skills/"
 }

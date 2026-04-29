@@ -1,0 +1,22 @@
+{
+  "name": "scriptiz-ai",
+  "description": "Scriptiz AI Claude Code plugins (transcribe / transcript tools).",
+  "owner": {
+    "name": "Scriptiz AI"
+  },
+  "plugins": [
+    {
+      "name": "transcribe-video",
+      "source": "./",
+      "description": "Extract timed transcripts from video URLs and read saved transcript JSON (yt-dlp, ffmpeg, optional Whisper/xAI).",
+      "author": {
+        "name": "Scriptiz AI",
+        "url": "https://github.com/scriptiz-ai"
+      },
+      "homepage": "https://github.com/scriptiz-ai/transcribe-video-skills",
+      "repository": "https://github.com/scriptiz-ai/transcribe-video-skills",
+      "license": "MIT",
+      "tags": ["transcript", "yt-dlp", "video", "skills"]
+    }
+  ]
+}
