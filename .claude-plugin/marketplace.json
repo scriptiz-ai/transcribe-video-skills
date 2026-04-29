@@ -4,6 +4,9 @@
   "owner": {
     "name": "Scriptiz AI"
   },
+  "interface": {
+    "displayName": "Scriptiz AI"
+  },
   "plugins": [
     {
       "name": "transcribe-video",
@@ -16,7 +19,12 @@
       "homepage": "https://github.com/scriptiz-ai/transcribe-video-skills",
       "repository": "https://github.com/scriptiz-ai/transcribe-video-skills",
       "license": "MIT",
-      "tags": ["transcript", "yt-dlp", "video", "skills"]
+      "tags": ["transcript", "yt-dlp", "video", "skills"],
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }

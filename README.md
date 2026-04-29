@@ -57,6 +57,14 @@ codex plugin marketplace add scriptiz-ai/transcribe-video-skills --ref main
 
 Then enable **transcribe-video** in Codex settings / plugin list.
 
+If the marketplace tab is empty after refresh, Codex may be skipping `local` paths inside a Git checkout. This repo uses a **`url` plugin source** pointing at the same GitHub repo so entries resolve correctly. Run:
+
+```bash
+codex plugin marketplace upgrade scriptiz-ai
+```
+
+Then restart Codex / the plugin UI.
+
 ## Claude Code (plugin + marketplace)
 
 This repo is a **single plugin** whose root contains [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) (Claude Code), [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) (OpenAI Codex), and [`skills/`](skills/).
