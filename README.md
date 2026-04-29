@@ -41,9 +41,25 @@ npx skills add https://github.com/scriptiz-ai/transcribe-video-skills/tree/main/
 
 Discoverable layout: skills live under `./skills/*/SKILL.md`; see [vercel-labs/skills](https://github.com/vercel-labs/skills) CLI docs.
 
+## OpenAI Codex (plugin)
+
+This repo includes a **Codex** manifest at [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) and a **repo-scoped marketplace** at [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) (display name **Scriptiz AI** → plugin **transcribe-video**, source is this repo root).
+
+After cloning or pulling the repo, restart Codex and open the plugin directory: choose marketplace **Scriptiz AI**, then install **transcribe-video**.
+
+Add or refresh the marketplace from the CLI (see [Codex plugin build](https://developers.openai.com/codex/plugins/build)):
+
+```bash
+codex plugin marketplace add scriptiz-ai/transcribe-video-skills
+# or pin a branch:
+codex plugin marketplace add scriptiz-ai/transcribe-video-skills --ref main
+```
+
+Then enable **transcribe-video** in Codex settings / plugin list.
+
 ## Claude Code (plugin + marketplace)
 
-This repo is a **single plugin** whose root contains [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) and [`skills/`](skills/).
+This repo is a **single plugin** whose root contains [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) (Claude Code), [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) (OpenAI Codex), and [`skills/`](skills/).
 
 Optional **marketplace catalog** for teams: [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) (`scriptiz-ai` marketplace → `transcribe-video` plugin).
 

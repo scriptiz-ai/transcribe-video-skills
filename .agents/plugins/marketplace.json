@@ -1,0 +1,20 @@
+{
+  "name": "scriptiz-ai",
+  "interface": {
+    "displayName": "Scriptiz AI"
+  },
+  "plugins": [
+    {
+      "name": "transcribe-video",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

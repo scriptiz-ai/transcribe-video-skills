@@ -1,0 +1,38 @@
+{
+  "name": "transcribe-video",
+  "version": "0.1.0",
+  "description": "Shell-based video transcript extraction (yt-dlp, ffmpeg, Whisper/xAI STT) and reading saved transcript JSON under .scriptiz/transcripts. Skills: extract-video-script, read-video-transcript.",
+  "author": {
+    "name": "Scriptiz AI",
+    "url": "https://github.com/scriptiz-ai"
+  },
+  "homepage": "https://github.com/scriptiz-ai/transcribe-video-skills",
+  "repository": "https://github.com/scriptiz-ai/transcribe-video-skills",
+  "license": "MIT",
+  "keywords": [
+    "transcribe-video",
+    "extract-video-script",
+    "read-video-transcript",
+    "yt-dlp",
+    "ffmpeg",
+    "transcript",
+    "captions",
+    "subtitles",
+    "whisper",
+    "stt",
+    "youtube",
+    "video",
+    "scriptiz",
+    "json"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Transcribe Video",
+    "shortDescription": "Extract and read video transcripts (yt-dlp, STT, JSON).",
+    "longDescription": "Extract timed transcripts from video URLs using yt-dlp/ffmpeg and optional Whisper or xAI STT; read canonical transcript JSON from .scriptiz/transcripts/.",
+    "developerName": "Scriptiz AI",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://github.com/scriptiz-ai/transcribe-video-skills"
+  }
+}
