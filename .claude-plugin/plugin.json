@@ -1,0 +1,23 @@
+{
+  "name": "transcribe-video",
+  "version": "0.1.0",
+  "description": "Shell-access transcript extraction from video URLs: yt-dlp, ffmpeg, caption/STT fallback (OpenAI Whisper, xAI), proxy guidance, canonical transcript JSON under .scriptiz; plus read-video-transcript for loading and parsing saved JSON.",
+  "keywords": [
+    "transcribe-video",
+    "read-video-transcript",
+    "extract-video-script",
+    "yt-dlp",
+    "ffmpeg",
+    "transcript",
+    "captions",
+    "subtitles",
+    "whisper",
+    "stt",
+    "youtube",
+    "video",
+    "scriptiz",
+    "json",
+    "read transcript",
+    "scriptiz transcripts"
+  ]
+}

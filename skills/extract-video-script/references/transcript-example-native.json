@@ -1,0 +1,13 @@
+{
+  "videoId": "dQw4w9WgXcQ",
+  "platform": "youtube",
+  "title": "Example",
+  "channel": "Example Channel",
+  "durationMs": 212000,
+  "language": "en",
+  "sttProvider": "native",
+  "segments": [
+    { "text": "Hello world", "startMs": 0, "endMs": 1200, "lang": "en" },
+    { "text": "Next line", "startMs": 1200, "endMs": 3100, "lang": "en" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "videoId": "abc123",
+  "platform": "youtube",
+  "title": "STT fallback sample",
+  "channel": "News",
+  "durationMs": 600000,
+  "language": "en",
+  "sttProvider": "whisper",
+  "segments": [
+    { "text": "Hello world", "startMs": 0, "endMs": 800, "lang": "en" }
+  ]
+}

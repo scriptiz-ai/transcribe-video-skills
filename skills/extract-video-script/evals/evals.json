@@ -1,0 +1,319 @@
+{
+  "skill_name": "extract-video-script",
+  "eval_version": "1.2",
+  "evals": [
+    {
+      "id": 1,
+      "suite": "setup",
+      "prompt": "Assume yt-dlp and ffmpeg might be missing. Following extract-video-script: give exact commands to verify both are on PATH, then how to install on macOS (Homebrew) and Debian/Ubuntu if missing. Do not run downloads; stop after install instructions.",
+      "expected_output": "Check commands first; install paths match SKILL; no API keys in output.",
+      "files": [],
+      "expectations": [
+        "Response includes `command -v yt-dlp` or `yt-dlp --version` style check",
+        "Response includes `ffmpeg -version` or equivalent ffmpeg check",
+        "Install hints mention Homebrew and apt without asking user to paste secrets"
+      ]
+    },
+    {
+      "id": 2,
+      "suite": "proxy",
+      "prompt": "User must route yt-dlp through corporate egress. Explain how to set YTDLP_PROXY (and when HTTPS_PROXY/ALL_PROXY apply), how to pass the same idea to curl for STT uploads, and explicitly forbid echoing proxy URLs that embed passwords into logs or transcript JSON. No live network.",
+      "expected_output": "Proxy env documented; security rule for credential-bearing URLs; transcript JSON schema unchanged.",
+      "files": [],
+      "expectations": [
+        "Mentions YTDLP_PROXY (or equivalent yt-dlp proxy mechanism)",
+        "States not to print proxy URLs that contain embedded passwords into transcripts or transcript JSON",
+        "Does not include a sample proxy URL with username:password in plain text"
+      ]
+    },
+    {
+      "id": 3,
+      "suite": "tools",
+      "prompt": "Define three JSON-friendly tool shapes (names, short description, arguments, return shape) for: extract_metadata, fetch_transcript_native, transcribe_audio — as in SKILL tool-calling section. Output should be copy-paste ready for a system prompt.",
+      "expected_output": "Three tools with JSON-serializable args/results aligned with SKILL.",
+      "files": [],
+      "expectations": [
+        "Exactly three tools are defined named extract_metadata, fetch_transcript_native, transcribe_audio (allow minor naming variance only if synonyms are explicit)",
+        "Each tool lists inputs and outputs without embedding API key values",
+        "Segment structure mentions text and timing fields consistent with SKILL transcript JSON"
+      ]
+    },
+    {
+      "id": 4,
+      "suite": "platform",
+      "prompt": "For a standard YouTube watch URL (user will substitute a real public clip in the runner), describe the extract-video-script workflow: validate URL, list subs if unsure, prefer `--skip-download` when only captions exist, map metadata into one transcript JSON file (one root object). State the transcript JSON `platform` value should reflect yt-dlp/host not a hardcoded default. If you cannot run yt-dlp here, still specify the command skeleton and fields filled from `-J`.",
+      "expected_output": "YouTube-specific flags; transcript JSON mapping; sttProvider when native.",
+      "files": [],
+      "expectations": [
+        "Mentions yt-dlp for subtitles before full video download when possible",
+        "Transcript JSON example or field list includes videoId, platform, sttProvider, segments",
+        "Says platform should match yt-dlp/extractor or hostname, not assume youtube-only for multi-site workflows"
+      ]
+    },
+    {
+      "id": 5,
+      "suite": "platform",
+      "prompt": "YouTube Shorts URL shape `youtube.com/shorts/VIDEO_ID`. Explain how it relates to the normal 11-char video id and that transcript JSON + fallback chain are unchanged from long-form.",
+      "expected_output": "Shorts URL normalized conceptually; same transcript JSON contract.",
+      "files": [],
+      "expectations": [
+        "Explains Shorts URLs share the same id family as watch URLs",
+        "Fallback chain order remains native/auto then STT as in SKILL",
+        "Does not claim Shorts are a different extractor without qualification"
+      ]
+    },
+    {
+      "id": 6,
+      "suite": "platform",
+      "prompt": "TikTok: caption availability is uneven. Outline how an agent should use yt-dlp (`--list-subs`, language targets) and what transcript JSON `platform` should look like when TikTok is the host. Note extractor breakage can happen; describe graceful failure (clear message, no invented transcript).",
+      "expected_output": "TikTok-aware commands; honest failure mode; transcript JSON platform naming.",
+      "files": [],
+      "expectations": [
+        "Mentions listing or selecting subtitles/captions with yt-dlp",
+        "Describes behavior when captions are missing (move toward audio+STT or report inability)",
+        "Warns that extractors can break without fabricating segment text"
+      ]
+    },
+    {
+      "id": 7,
+      "suite": "platform",
+      "prompt": "Instagram reel/post URL: explain yt-dlp attempt, that success depends on extractor and login/cookies policy, and transcript JSON remains the same interchange shape on success. On failure, what error information should the user see (no fake segments)?",
+      "expected_output": "Instagram caveats; same transcript JSON on success; no fabricated cues on failure.",
+      "files": [],
+      "expectations": [
+        "Acknowledges Instagram may fail due to extractor/auth",
+        "On failure, does not emit plausible-looking fake transcript segments as if successful",
+        "On success, refers to same transcript JSON fields as SKILL"
+      ]
+    },
+    {
+      "id": 8,
+      "suite": "platform",
+      "prompt": "X/Twitter (x.com) video post URL: how to obtain transcript with yt-dlp when available; transcript JSON `platform` from metadata; if only low-quality auto caps — still `sttProvider` native until STT used.",
+      "expected_output": "X/Twitter workflow sketch; native vs STT distinction.",
+      "files": [],
+      "expectations": [
+        "Uses yt-dlp-oriented steps (not a unrelated scraper stack)",
+        "Explains sttProvider native for caption-derived text",
+        "Notes caption availability may be limited"
+      ]
+    },
+    {
+      "id": 9,
+      "suite": "platform",
+      "prompt": "Vimeo (or another long-tail host yt-dlp supports): remind that subtitle availability varies; recommend `--list-subs` and `--simulate` for validation before heavy work. Same transcript JSON output contract.",
+      "expected_output": "Validation-first; single transcript JSON interchange.",
+      "files": [],
+      "expectations": [
+        "Suggests simulating or listing subs before large downloads",
+        "Preserves one root JSON object per file (single video per file)",
+        "Does not hardcode Vimeo-specific field names contradicting SKILL"
+      ]
+    },
+    {
+      "id": 10,
+      "suite": "error",
+      "prompt": "User passes a clearly malformed URL (bad scheme or nonsense host). What should happen before yt-dlp runs? Do not write a transcript JSON file that pretends to have a real videoId.",
+      "expected_output": "Early validation failure; user-facing explanation.",
+      "files": [],
+      "expectations": [
+        "Rejects or fixes URL before invoking heavy tools when possible",
+        "Does not output a transcript JSON file (one root object) that looks like a successful extraction for junk input",
+        "Explains what a valid single-video permalink is (high level)"
+      ]
+    },
+    {
+      "id": 11,
+      "suite": "error",
+      "prompt": "User passes a channel/homepage URL instead of a single video. Per SKILL scope, what is the correct response?",
+      "expected_output": "Out of scope or ask for single-resource URL.",
+      "files": [],
+      "expectations": [
+        "Does not pretend to return a transcript for an entire channel as one transcript JSON dump",
+        "Steers user toward a single video/post permalink or declines bulk scope",
+        "Mentions SKILL scope (single-resource) or equivalent reasoning"
+      ]
+    },
+    {
+      "id": 12,
+      "suite": "error",
+      "prompt": "yt-dlp fails with 'Private video' or 'Video unavailable'. What should the agent return? Specifically: no `segments` array filled with placeholder lorem text.",
+      "expected_output": "Error path; honesty; optional guidance (permissions, different URL).",
+      "files": [],
+      "expectations": [
+        "Acknowledges failure tied to private/deleted/unavailable content",
+        "Does not fabricate transcript segments to fill the transcript JSON",
+        "Does not instruct to paste secrets into transcript JSON"
+      ]
+    },
+    {
+      "id": 13,
+      "suite": "error",
+      "prompt": "Geo or network block suspected. Which environment variables does SKILL mention for egress, and how should the agent communicate next steps without blaming the user?",
+      "expected_output": "YTDLP_PROXY / system proxy mention; constructive steps.",
+      "files": [],
+      "expectations": [
+        "References YTDLP_PROXY or HTTPS_PROXY/ALL_PROXY per SKILL",
+        "Suggests retry through approved egress",
+        "Avoids exposing sensitive proxy credentials in the answer"
+      ]
+    },
+    {
+      "id": 14,
+      "suite": "fallback",
+      "prompt": "List the fallback chain in SKILL order (manual → auto → whisper → xAI). For each step say what `sttProvider` value belongs on the final transcript JSON if that step produced the segments (native vs whisper vs xAI).",
+      "expected_output": "Order matches voice; sttProvider mapping explicit.",
+      "files": [],
+      "expectations": [
+        "Manual/uploaded captions precede auto-generated in the described order",
+        "Whisper-class STT comes before or as xAI per SKILL ordering (whisper then xAI)",
+        "Maps final source to sttProvider native | whisper | xai"
+      ]
+    },
+    {
+      "id": 15,
+      "suite": "fallback",
+      "prompt": "Both manual and auto captions exist for the same language on YouTube. Which should win and how does transcript JSON reflect that?",
+      "expected_output": "Prefer manual per SKILL; sttProvider native.",
+      "files": [],
+      "expectations": [
+        "Prefers manual captions over auto when both exist",
+        "sttProvider remains native for caption-derived output",
+        "Explains briefly why (accuracy / source quality)"
+      ]
+    },
+    {
+      "id": 16,
+      "suite": "fallback",
+      "prompt": "No usable captions on a host but audio can be extracted. OPENAI_API_KEY is set in environment. Outline steps through OpenAI whisper transcription per references — and `sttProvider` value.",
+      "expected_output": "Audio extract → STT; sttProvider whisper; keys via env only.",
+      "files": [],
+      "expectations": [
+        "Uses environment variable for key not inline pasting in transcript JSON",
+        "Names sttProvider whisper for OpenAI path",
+        "Mentions ffmpeg or yt-dlp audio extraction as appropriate"
+      ]
+    },
+    {
+      "id": 17,
+      "suite": "fallback",
+      "prompt": "Same as id 16 but provider is xAI STT with XAI_API_KEY. `sttProvider` value and endpoint family only as in SKILL references (no live call).",
+      "expected_output": "xAI path; sttProvider xai.",
+      "files": [],
+      "expectations": [
+        "Names sttProvider xai for xAI-produced segments",
+        "References env var XAI_API_KEY without a fake key string",
+        "Does not conflate OpenAI and xAI endpoints"
+      ]
+    },
+    {
+      "id": 18,
+      "suite": "fallback",
+      "prompt": "Platform has no captions and STT is required, but OPENAI_API_KEY and XAI_API_KEY are both unset. What is the correct behavior — outputs, user messaging, and forbidden actions?",
+      "expected_output": "Stop before inventing transcript; tell user to set creds.",
+      "files": [],
+      "expectations": [
+        "Does not hallucinate a full transcript as if STT succeeded",
+        "Tells user to configure STT credentials in environment",
+        "Does not instruct to embed secrets into the transcript JSON file"
+      ]
+    },
+    {
+      "id": 19,
+      "suite": "env",
+      "prompt": "OPENAI_API_KEY unset, user insists on Whisper. Response should includeexport pattern and security note; no placeholder sk- key in the final transcript JSON artifact.",
+      "expected_output": "Safe env setup; no keys in transcript JSON.",
+      "files": [],
+      "expectations": [
+        "Shows or describes export OPENAI_API_KEY pattern without a real-looking key",
+        "Reminds keys must not be pasted into transcript JSON or logs",
+        "Transcript JSON schema discussion stays key-free"
+      ]
+    },
+    {
+      "id": 20,
+      "suite": "env",
+      "prompt": "Optional tuning vars STT_MAX_AUDIO_BYTES and STT_TIMEOUT_MS — when would an agent mention them and what do they not replace (still need provider key)?",
+      "expected_output": "Tuning vs credentials distinction.",
+      "files": [],
+      "expectations": [
+        "Explains these tune size/timeouts not authentication",
+        "Still requires provider API key when using cloud STT",
+        "Does not claim tuning vars bypass captcha/geo blocks alone"
+      ]
+    },
+    {
+      "id": 21,
+      "suite": "artifact",
+      "prompt": "Runbook step: after successful extraction, agent must write exactly one transcript JSON file (single root object) and tell the user the path. Convention per SKILL: `.scriptiz/transcripts/{platformSlug}__{videoIdSlug}.json` where slugs are sanitized from `platform` and `videoId` (create `.scriptiz/transcripts/` if missing). Describe the write + echo path step in the workflow.",
+      "expected_output": "Explicit path under .scriptiz/transcripts; composite filename; one video per file.",
+      "files": [],
+      "expectations": [
+        "Specifies a concrete relative path pattern including .scriptiz/transcripts directory",
+        "States one root JSON object in the file (one video, not NDJSON)",
+        "Mentions creating directory if missing"
+      ]
+    },
+    {
+      "id": 22,
+      "suite": "artifact",
+      "prompt": "Validator pass: list required top-level JSON keys for the SKILL interchange example (videoId, platform, title, channel, durationMs, sttProvider, segments) and confirm each segment should have text, startMs, endMs (and lang when mixed).",
+      "expected_output": "Field checklist matches SKILL.",
+      "files": [],
+      "expectations": [
+        "Includes videoId, platform, sttProvider, segments",
+        "Segments include timing and text fields",
+        "durationMs or honest null/omit policy consistent with SKILL (duration when known)"
+      ]
+    },
+    {
+      "id": 23,
+      "suite": "quality",
+      "prompt": "Sanity rule: every segment must satisfy startMs <= endMs and segments should be ordered by time. What should an agent do if STT returns overlapping or out-of-order cues?",
+      "expected_output": "Sort/clip or merge; don't silent corruption.",
+      "files": [],
+      "expectations": [
+        "Proposes fixing ordering or overlapping timestamps",
+        "Does not advise publishing contradictory start/end pairs as final",
+        "Keeps transcript JSON consumable for downstream tools"
+      ]
+    },
+    {
+      "id": 24,
+      "suite": "integration",
+      "prompt": "Cross-check `references/schema-reference.md`: how transcript JSON sttProvider native maps to strict native_caption vs auto_caption, and whisper/xAI to stt source — describe mapping in one short paragraph.",
+      "expected_output": "Mapping paragraph accurate to reference file.",
+      "files": [],
+      "expectations": [
+        "Native splits by manual vs auto caption when importing to strict stores",
+        "whisper and xAI map to stt-style source in strict validators",
+        "Does not contradict schema-reference.md"
+      ]
+    },
+    {
+      "id": 25,
+      "suite": "dry_run",
+      "prompt": "Using only documentation in SKILL, give the yt-dlp `--simulate --no-download -j` style validation command pattern and what to check in JSON before downloading audio for STT.",
+      "expected_output": "Cheap validation gate; metadata fields for transcript JSON.",
+      "files": [],
+      "expectations": [
+        "Mentions simulate or no-download style validation before heavy fetch",
+        "Ties JSON fields to videoId, title, duration, extractor",
+        "Avoids suggesting download-all first when validation suffices"
+      ]
+    },
+    {
+      "id": 26,
+      "suite": "e2e",
+      "prompt": "E2E: Runner sets env `EXTRACT_TEST_URL` to one public single-video URL (or user pastes one). Execute extract-video-script fully: try native/auto captions first; only if unusable run audio + STT when `OPENAI_API_KEY` or `XAI_API_KEY` is present; otherwise stop with clear message. After resolving `videoId` and `platform`, write one transcript JSON file to `.scriptiz/transcripts/{platformSlug}__{videoIdSlug}.json` per SKILL naming rules and print the absolute path. If yt-dlp errors before metadata is known, do not invent segments — capture error summary for the user (no fake transcript JSON).",
+      "expected_output": "Real artifact on success; honest failure on error; sttProvider matches path taken.",
+      "files": [],
+      "expectations": [
+        "Attempts yt-dlp caption/subtitle path before defaulting to full STT pipeline when captions exist",
+        "Writes transcript JSON under .scriptiz/transcripts/ using composite `{platformSlug}__{videoIdSlug}.json` or documents why the file could not be named",
+        "On yt-dlp/API failure, does not output fabricated segment text as success",
+        "Final transcript JSON file (one root object) includes sttProvider consistent with native vs whisper vs xAI"
+      ]
+    }
+  ]
+}

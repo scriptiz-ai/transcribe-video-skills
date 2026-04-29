@@ -1,0 +1,26 @@
+# bkit / local agent tooling
+.bkit/
+
+# Generated transcript artifacts (local workspace)
+.scriptiz/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Eval harness output (large; reinstall from skill-creator if needed)
+extract-video-script-workspace/
