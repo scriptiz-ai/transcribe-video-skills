@@ -1,12 +1,12 @@
 ---
-
-## name: extract-video-script
+name: extract-video-script
 description: >
   Extract timed transcripts from video URLs using yt-dlp, ffmpeg, and optional cloud STT.
   Use whenever the user wants captions/subtitles from video links—YouTube (including Shorts), TikTok, Instagram,
   and many other yt-dlp-supported sites—or STT fallback (Whisper or xAI), proxy-based downloads, timed transcript JSON,
   fixing broken/wrong URL formats—CLI-first “transcript from this link”
   flows even without naming a specific product.
+---
 
 # extract-video-script
 
@@ -148,20 +148,20 @@ The file contains **one** root object with this shape:
 | `videoId`     | Stable ID on that platform (e.g. YouTube’s 11-char id; other sites use their own ids from yt-dlp metadata).       |
 | `platform`    | Host/extractor identity, e.g. `"youtube"`, `"TikTok"`, `"instagram"`—match what yt-dlp reports, not YouTube-only. |
 | `durationMs`  | Duration in milliseconds when known.                                                                              |
-| `sttProvider` | `"native"` | `"whisper"` | `"xai"` — what produced the final segments.                                            |
+| `sttProvider` | `"native"`                                                                                                        |
 | `segments`    | Ordered cues; use per-segment `lang` for mixed-language content, else set top-level `language`.                   |
 
 
 For strict **field names** (e.g. segment `index`, transcript `source` enums) when exchanging data with typed validators, see `references/schema-reference.md`. Examples: `references/transcript-example-native.json`, `references/transcript-example-stt.json`. Multi-platform URLs and fixing bad links: `references/yt-dlp-platforms-and-urls.md`. Whisper vs xAI HTTP details: `references/openai-whisper-api.md`, `references/xai-stt-api.md`.
 
-To **load, validate, or summarize an existing file** under `.scriptiz/transcripts/` without re-extracting, use the companion skill **`read-video-transcript`**.
+To **load, validate, or summarize an existing file** under `.scriptiz/transcripts/` without re-extracting, use the companion skill `**read-video-transcript`**.
 
 ## Tool-calling shape (for prompts)
 
 Expose three conceptual tools for agent prompts:
 
 1. `**extract_metadata`** — URL in → metadata + candidate subtitle languages.
-2. `**fetch_transcript_native**` — captions via yt-dlp first; empty if none usable.
+2. `**fetch_transcript_native`** — captions via yt-dlp first; empty if none usable.
 3. `**transcribe_audio**` — audio path + provider → segments (credentials via env as above).
 
 Arguments and results should stay JSON-friendly (strings, numbers, arrays of segments).
