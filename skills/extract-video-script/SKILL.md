@@ -162,7 +162,7 @@ Expose three conceptual tools for agent prompts:
 
 1. `**extract_metadata`** — URL in → metadata + candidate subtitle languages.
 2. `**fetch_transcript_native`** — captions via yt-dlp first; empty if none usable.
-3. `**transcribe_audio**` — audio path + provider → segments (credentials via env as above).
+3. `**transcribe_audio`** — audio path + provider → segments (credentials via env as above).
 
 Arguments and results should stay JSON-friendly (strings, numbers, arrays of segments).
 

@@ -1,11 +1,60 @@
 {
   "name": "scriptiz-ai",
+  "description": "Scriptiz AI plugins for Codex: video transcription with yt-dlp / ffmpeg, optional cloud STT, and reading saved transcript JSON.",
   "interface": {
-    "displayName": "Scriptiz AI"
+    "displayName": "Scriptiz AI",
+    "shortDescription": "Transcription skills: extract-video-script & read-video-transcript.",
+    "longDescription": "Curated marketplace for Scriptiz AI agent workflows. Install **transcribe-video** to add skills that extract timed transcripts from many video hosts (via yt-dlp), optionally call Whisper or xAI when captions are missing, and load canonical JSON from `.scriptiz/transcripts/` for summaries and quotes.",
+    "websiteURL": "https://github.com/scriptiz-ai/transcribe-video-skills"
   },
   "plugins": [
     {
       "name": "transcribe-video",
+      "version": "0.2.0",
+      "description": "Extract timed transcripts from video URLs (yt-dlp, ffmpeg, optional OpenAI Whisper or xAI STT) and read canonical transcript JSON from .scriptiz/transcripts/. Bundled skills: extract-video-script, read-video-transcript.",
+      "author": {
+        "name": "Scriptiz AI",
+        "url": "https://github.com/scriptiz-ai"
+      },
+      "homepage": "https://github.com/scriptiz-ai/transcribe-video-skills",
+      "repository": "https://github.com/scriptiz-ai/transcribe-video-skills",
+      "license": "MIT",
+      "keywords": [
+        "transcribe-video",
+        "extract-video-script",
+        "read-video-transcript",
+        "yt-dlp",
+        "ffmpeg",
+        "transcript",
+        "captions",
+        "subtitles",
+        "whisper",
+        "stt",
+        "speech-to-text",
+        "youtube",
+        "tiktok",
+        "instagram",
+        "video",
+        "scriptiz",
+        "json"
+      ],
+      "interface": {
+        "displayName": "Transcribe Video",
+        "shortDescription": "Video captions & timed transcripts via yt-dlp; optional cloud STT; read saved JSON.",
+        "longDescription": "This plugin bundles two skills. **extract-video-script** validates URLs, prefers native/auto captions through yt-dlp, falls back to audio + Whisper (OPENAI_API_KEY) or xAI STT (XAI_API_KEY), respects proxy env (e.g. YTDLP_PROXY), and writes one UTF-8 JSON object per video to `.scriptiz/transcripts/{platformSlug}__{videoIdSlug}.json`. **read-video-transcript** loads and validates those JSON files (segments with startMs/endMs), supports summaries and search without re-downloading. Requires yt-dlp and ffmpeg on PATH for extraction paths; API keys only when captions are missing.",
+        "developerName": "Scriptiz AI",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write", "Network"],
+        "websiteURL": "https://github.com/scriptiz-ai/transcribe-video-skills",
+        "privacyPolicyURL": "https://github.com/scriptiz-ai/transcribe-video-skills/blob/main/README.md",
+        "termsOfServiceURL": "https://github.com/scriptiz-ai/transcribe-video-skills/blob/main/LICENSE",
+        "defaultPrompt": [
+          "Extract a timed transcript from this video URL using extract-video-script (prefer captions; use STT only if needed). Save under .scriptiz/transcripts/ and tell me the file path.",
+          "Load the transcript JSON at `.scriptiz/transcripts/<platform>__<id>.json` with read-video-transcript and give a concise summary with timestamps for key quotes.",
+          "List what OpenAI and xAI env vars are needed when captions are unavailable, without pasting secrets."
+        ],
+        "brandColor": "#4F46E5"
+      },
       "source": {
         "source": "url",
         "url": "https://github.com/scriptiz-ai/transcribe-video-skills.git",
